@@ -95,37 +95,7 @@ static void lcd_write(uint8_t data, uint8_t rs) {
     lcd_pins_data_write(0b11110000);
 }
 
-/**
- * Read byte from display controller
- *
- * @param rs 0=busy flag, 1=data
- * @return byte read from controller
-//  */
-// static uint8_t lcd_read(uint8_t rs) {
-//     uint8_t data = 0;
 
-//     lcd_pin_rs_set(rs);
-//     lcd_pin_rw_set(1);    /* RW=1  read mode      */
-
-//     lcd_pins_data_direction(false);  // set data pins as inputs
-
-//     /* read high nibble first */
-//     lcd_pin_e_set(1);
-//     lcd_pin_e_delay();
-//     data = lcd_pins_data_read();
-//     lcd_pin_e_set(0);
-
-//     data = data << 4;
-
-//     lcd_pin_e_delay();  /* Enable 500ns low       */
-
-//     /* read low nibble */
-//     lcd_pin_e_set(1);
-//     lcd_pin_e_delay();
-//     data |= lcd_pins_data_read();
-//     lcd_pin_e_set(0);
-//     return data;
-// }
 
 /**
  * Send instruction to LCD controller

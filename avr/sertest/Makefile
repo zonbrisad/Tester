@@ -316,12 +316,12 @@ hex: $(OUTDIR)/$(TARGET).hex
 eep: $(OUTDIR)/$(TARGET).eep
 
 begin:
-	@echo -e $(MSG_BEGIN)
+#	@echo -e $(MSG_BEGIN)
 	@echo -e ${MSG_BUILDING}" $(E_BR_GREEN)$(TARGET) $(E_RESET)"
  
 end:
-	@echo
-	@echo -e $(MSG_END)
+#	@echo
+#	@echo -e $(MSG_END)
 	
 finished:
 	@echo
@@ -418,9 +418,6 @@ extcoff: $(TRGFILE)
 	@echo -e $@ $(F_SOURCE)
 	@$(OBJCOPY) -j .eeprom --set-section-flags=.eeprom="alloc,load" \
 	--change-section-lma .eeprom=0 --no-change-warnings -O $(FORMAT) $< $@ || exit 0
-
-
-
 
 ##- Run/debug
 
