@@ -38,8 +38,7 @@
 
 // Code ---------------------------------------------------------------------
 
-typedef struct
-{
+typedef struct {
 	long int ma;
 	long int mb;
 } test_s;
@@ -47,21 +46,19 @@ typedef struct
 test_s a = {.ma = 1, .mb = 2};
 test_s b = {3, 4};
 
-/*
-const char x[] = {
-#embed <hello.txt>
-};
-*/
 
-void print_s(test_s *x);
-void print_s(test_s *x)
-{
+// const char x[] = {
+// #embed <hello.txt>
+// };
+
+
+static void print_s(test_s *x) {
 	printf("test_s a=%032lb  %06ld, b=%032lb %p\n", x->ma, x->ma, x->mb, x);
 }
 
 
 [[deprecated]]
-void depr() {
+static void depr(void) {
 	printf("Deprecated\n");
 }
 
@@ -82,13 +79,11 @@ test_s slist[] = {
 
 };
 
-int func(int l[static 2])
-{
+int func(int l[static 2]) {
 	return l[0];
 }
 
-int main(void)
-{
+int main(void) {
 	int x1[] = {1};
 	int x2[] = {2, 3};
 	int x3[] = {3, 4, 5};
@@ -99,7 +94,7 @@ int main(void)
 	auto autostr = "123";
 	auto autoint = 456;
 	int y = 1'000'000;
-  constexpr int xx = 123;
+    constexpr int xx = 123;
 	constexpr float fx1 = 123.45f/3.0f;
 	constexpr float fx2 = fx1 *4.0f;
 
@@ -107,8 +102,7 @@ int main(void)
 	depr();  // compile time warning
 //	str2 = strdup(str);
   	
-	for (size_t i = 0; i < 10; i++)
-	{
+	for (size_t i = 0; i < 10; i++) {
 		printf("Row %ld\n", i);
 	}
 
