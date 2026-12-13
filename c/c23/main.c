@@ -27,29 +27,29 @@
 
 // Macros -------------------------------------------------------------------
 
-//constexpr char* ces = "Kalle";
-
+// constexpr char* ces = "Kalle";
+constexpr int xx = 123;
+constexpr float fx1 = xx + 0.45f;
 
 // Prototypes ---------------------------------------------------------------
 
 // Datatypes ----------------------------------------------------------------
-
-// Variables ----------------------------------------------------------------
-
-// Code ---------------------------------------------------------------------
-
 typedef struct {
 	long int ma;
 	long int mb;
 } test_s;
 
+// Variables ----------------------------------------------------------------
+
 test_s a = {.ma = 1, .mb = 2};
 test_s b = {3, 4};
-
 
 // const char x[] = {
 // #embed <hello.txt>
 // };
+
+// Code ---------------------------------------------------------------------
+
 
 
 static void print_s(test_s *x) {
@@ -94,10 +94,11 @@ int main(void) {
 	auto autostr = "123";
 	auto autoint = 456;
 	int y = 1'000'000;
-    constexpr int xx = 123;
-	constexpr float fx1 = 123.45f/3.0f;
-	constexpr float fx2 = fx1 *4.0f;
+    
 
+
+	printf("Constexpr(int):   %d\n", xx);
+	printf("Constexpr(float): %.2f\n", fx1);
 
 	depr();  // compile time warning
 //	str2 = strdup(str);
