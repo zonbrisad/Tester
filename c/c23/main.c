@@ -44,13 +44,11 @@ typedef struct {
 test_s a = {.ma = 1, .mb = 2};
 test_s b = {3, 4};
 
-// const char x[] = {
-// #embed <hello.txt>
-// };
+static const char embedded_hello_txt[] = {
+    #embed "hello.txt"
+};
 
 // Code ---------------------------------------------------------------------
-
-
 
 static void print_s(test_s *x) {
 	printf("test_s a=%032lb  %06ld, b=%032lb %p\n", x->ma, x->ma, x->mb, x);
@@ -122,6 +120,9 @@ int main(void) {
 	printf("Size: %ld\n", sizeof(slist));
 	printf("Size: %ld\n", sizeof(size_t));
 	printf("C standard: %ld\n", __STDC_VERSION__);
+
+	// Print the embedded string
+	printf("Embedded string: %s\n", embedded_hello_txt);
 
 	return 0;
 }
