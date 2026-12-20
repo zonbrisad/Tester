@@ -96,7 +96,6 @@ int main(void) {
 	int y = 1'000'000;
     
 
-
 	printf("Constexpr(int):   %d\n", xx);
 	printf("Constexpr(float): %.2f\n", fx1);
 
