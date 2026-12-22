@@ -28,8 +28,8 @@
 // Macros -------------------------------------------------------------------
 
 // constexpr char* ces = "Kalle";
-constexpr int xx = 123;
-constexpr float fx1 = xx + 0.45f;
+constexpr int val_int = 123;
+constexpr float val_float = val_int + 0.45f;
 
 // Prototypes ---------------------------------------------------------------
 
@@ -44,13 +44,11 @@ typedef struct {
 test_s a = {.ma = 1, .mb = 2};
 test_s b = {3, 4};
 
-// const char x[] = {
-// #embed <hello.txt>
-// };
+static const char embedded_hello_txt[] = {
+    #embed "hello.txt"
+};
 
 // Code ---------------------------------------------------------------------
-
-
 
 static void print_s(test_s *x) {
 	printf("test_s a=%032lb  %06ld, b=%032lb %p\n", x->ma, x->ma, x->mb, x);
@@ -83,6 +81,13 @@ int func(int l[static 2]) {
 	return l[0];
 }
 
+void print_array(int *array, size_t size) {
+	for (size_t i = 0; i < size; i++) {
+		printf("%d ", array[i]);
+	}
+	printf("\n");
+}
+
 int main(void) {
 	int x1[] = {1};
 	int x2[] = {2, 3};
@@ -95,16 +100,15 @@ int main(void) {
 	auto autoint = 456;
 	int y = 1'000'000;
     
-
-	printf("Constexpr(int):   %d\n", xx);
-	printf("Constexpr(float): %.2f\n", fx1);
+	printf("Constexpr(int):   %d\n",   val_int);
+	printf("Constexpr(float): %.2f\n", val_float);
 
 	depr();  // compile time warning
 //	str2 = strdup(str);
   	
-	for (size_t i = 0; i < 10; i++) {
-		printf("Row %ld\n", i);
-	}
+	// for (size_t i = 0; i < 10; i++) {
+	// 	printf("Row %ld\n", i);
+	// }
 
 	func(x1);
 	func(x2);
@@ -119,8 +123,11 @@ int main(void) {
 	print_s(&slist[100]);
 
 	printf("Size: %ld\n", sizeof(slist));
-	printf("Size: %ld\n", sizeof(size_t));
 	printf("C standard: %ld\n", __STDC_VERSION__);
+
+	// Print the embedded string
+	printf("Embedded string: %s\n", embedded_hello_txt);
+	printf("Embedded string size: %zu\n", sizeof(embedded_hello_txt));
 
 	return 0;
 }
